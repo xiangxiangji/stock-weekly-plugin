@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>库存与辅料 · 每周同步</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="jszip.min.js"></script>
+<script defer src="core.js"></script>
+<script defer src="reader.js"></script>
+<script defer src="feishu.js"></script>
+<script defer src="host.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<main>
+<header><div class="wordmark"><svg width="37" height="37" viewBox="0 0 40 40" fill="none" aria-hidden="true"><rect x="1" y="1" width="38" height="38" rx="10" fill="#146859"/><path d="M9 15h20l-5-5M31 25H11l5 5" stroke="white" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/></svg><h1>库存与辅料<span>每周同步</span></h1></div><span id="mode">离线预览</span></header>
+<section id="setup" hidden>
+<h2>连接库存多维表格</h2>
+<div class="guide">库存明细　＋　辅料未提供</div>
+<p id="setupNotice" role="status">添加组件只核对字段，不修改库存。使用时按当前飞书账号的权限读取明细。</p>
+<button type="button" class="solid" id="installPlugin" disabled>添加到仪表盘</button>
+</section>
+<div id="operator">
+<div class="guide" id="guide">这里可以对比两份完整 Excel。需要同步时，请从飞书库存多维表格内打开本插件。</div>
+<section id="inputs">
+<label class="file" id="before"><input type="file" id="old" accept=".xls,.xlsx"><span class="icon">01</span><span><b>上周完整表</b><small id="oldfile">选择 XLS 或 XLSX</small></span><i>选择</i></label>
+<button type="button" class="file" id="connect" hidden><span class="icon">01</span><span><b>飞书原表</b><small id="oldremote">读取两张表的全部可见记录</small></span><i>读取</i></button>
+<label class="file"><input type="file" id="next" accept=".xls,.xlsx"><span class="icon">02</span><span><b>本周完整表</b><small id="nextfile">选择 XLS 或 XLSX</small></span><i>选择</i></label>
+</section>
+<p id="msg" role="status" aria-live="polite">「可发货订单」对应「库存明细」。「辅料未提供」跳过 5 列生产信息。</p>
+<div id="tryline"><button type="button" id="trial" disabled>模拟变更</button><span id="tryhelp">先读取原表，再模拟新增、更新和移出。不会写入飞书。</span></div>
+<div class="op">
+ <label class="check"><input type="checkbox" id="clear">用新表的空白清空原有系统值</label>
+ <button type="button" class="solid" id="preview" disabled>比对明细</button>
+</div>
+<details id="rules"><summary>哪些列会保留？</summary>
+ <p>两列业务反馈时间、部门、今日会议、库存时长、订单备注、公式、附件和其他飞书自建字段均不写入。新记录的部门由飞书已有的业务员分配规则填写。新增行需要的日期和时长也由飞书规则或人工填写。</p>
+ <p>辅料到厂状态、钣金、喷涂、组装、已组装只在「库存明细」中同步。「辅料未提供」中的这 5 列不参与比对，也不会被新增、覆盖或清空。</p>
+ <p>两张明细表分别按外销合同号、工厂订单号和业务产品编码匹配。列名调整时只同步能识别的同名系统字段。重复组合有变化时整组保留，优先核对系统明细行号。</p>
+ <p>整组消失时给原行加「已移出」标记。可在工作视图增加「周同步状态 为空」的筛选。旧行不会被删除。</p>
+</details>
+<section id="result" hidden>
+ <div id="head"><h2>本周变化</h2><div class="switch" id="scope"></div></div>
+ <div id="nums"></div>
+ <div id="counters"></div>
+ <details id="mapping"><summary>查看字段与空白值处理</summary><div id="fields"></div></details>
+ <div id="alert" hidden></div>
+ <section id="applyPanel" hidden>
+  <label class="check"><input id="ok" type="checkbox"><span id="ack"></span></label>
+  <button class="solid" id="apply" disabled>确认同步</button>
+ </section>
+ <div class="tools"><h2 id="listhead">明细</h2><input type="search" id="find" placeholder="搜索合同号、订单号或编码" aria-label="搜索明细"></div>
+ <div id="list"></div>
+ <div id="pager"><button id="prev">上一页</button><span id="page"></span><button id="more">下一页</button></div>
+</section>
+</div>
+</main>
+</body></html>

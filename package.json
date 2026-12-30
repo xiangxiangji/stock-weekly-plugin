@@ -1,0 +1,9 @@
+{
+  "name": "stock-weekly-plugin",
+  "version": "1.0.0",
+  "private": true,
+  "output": "dist",
+  "scripts": {
+    "build": "node -e \"for(const x of ['index.html','app.js','host.js','core.js','reader.js','feishu.js','sdk/index.js','style.css','jszip.min.js'])require('fs').accessSync('dist/'+x)\""
+  }
+}

@@ -1,0 +1,51 @@
+*{box-sizing:border-box} [hidden]{display:none!important}
+:root{font-family:"Microsoft YaHei UI","PingFang SC",Arial,sans-serif;color:#192f3a;background:#f4f6f8;font-size:14px;--edge:#dde4e8;--green:#126758;--muted:#586e7c}
+body{margin:0}main{max-width:1020px;margin:auto;padding:36px 32px 50px} button,input{font:inherit}
+button,label.file,summary{cursor:pointer} button{background:white;border:1px solid var(--edge);border-radius:7px;padding:7px 13px;color:inherit}
+button:disabled{cursor:default;opacity:.47}button:not(:disabled):hover,label.file:hover{border-color:#61988a}
+input:focus-visible,button:focus-visible,.file:focus-within{outline:3px solid #9dcabe}
+header,.wordmark,.op,#head,.tools,#pager,#applyPanel{display:flex;align-items:center;justify-content:space-between;gap:12px}
+h1,h2,p{margin:0}h1{font-size:23px;letter-spacing:-.8px}h1 span{font-size:.69em;font-weight:500;margin-left:13px;padding-left:13px;color:var(--muted);border-left:1px solid #bac7cc}
+h2{font-size:18px}#mode{font-weight:600;color:#185f52;background:#e0ede8;padding:6px 11px;border-radius:5px;font-size:13px}
+.guide{margin:18px 0 14px;line-height:1.7;font-size:15px}
+#inputs{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.file{display:grid;grid-template-columns:38px minmax(0,1fr) auto;align-items:center;position:relative;border:1px solid var(--edge);background:white;border-radius:12px;padding:20px;gap:13px;text-align:left}
+.file input{position:absolute;opacity:0;height:1px;width:1px}.file b{font-size:16px}.file small{font-size:13px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--muted);margin-top:5px}.file i{font-style:normal;color:var(--green);font-weight:600}
+.icon{color:#607881;font-weight:650;display:grid;place-items:center;background:#f1f4f6;border-radius:9px;height:38px;font-size:16px}
+.ready .icon{background:#e4f5ed;color:var(--green)}
+#msg{font-size:13px;color:var(--muted);line-height:1.7;margin:12px 0}.warn,#msg.warn,#alert{background:#fff3de;color:#814805;border-radius:7px;padding:11px 13px}
+#alert{margin:15px 0;line-height:1.7}
+#tryline{display:flex;align-items:center;gap:10px;margin:12px 0 16px;color:var(--muted);font-size:13px;line-height:1.55}
+#trial{flex:none;color:var(--green);font-weight:600;border-color:#9dcabe}
+#msg.success{color:#126758;background:#deefe7;padding:12px}
+.check{display:flex;gap:6px;align-items:flex-start;line-height:1.6;font-size:13px;cursor:pointer}
+input[type=checkbox]{accent-color:var(--green);flex-shrink:0;margin:3px 3px 0 0;width:15px;height:15px}
+.solid{white-space:nowrap;background:var(--green);color:white;border-color:transparent;font-weight:600;padding:10px 23px}.solid:not(:disabled):hover{background:#095043}
+details{font-size:13px;line-height:1.75;color:var(--muted);margin:12px 0}details p{padding:6px 0}details[open]{background:white;border-radius:8px;padding:11px 15px}
+#result{border-top:1px solid #d8e0e5;margin-top:18px;padding-top:22px}
+.switch{display:flex;gap:0;background:#e6ebef;border-radius:8px;padding:3px;font-size:13px}.switch button{background:none;border:none;padding:6px 12px}
+.switch .active{background:white;color:var(--green);box-shadow:0 1px 3px #16314215;font-weight:bold}
+#nums{color:var(--muted);font-size:13px;margin:10px 0}
+#counters{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;margin-top:14px}
+#counters button{position:relative;border-radius:10px;padding:14px 16px 12px;text-align:left}
+#counters button.active{border-color:var(--tone);box-shadow:inset 0 0 0 1px var(--tone)}
+#counters strong{display:block;font:600 27px/1.4 Arial;color:var(--tone)}
+#counters span{font-size:13px}
+.add{--tone:#11745e}.update{--tone:#255bb0}.remove{--tone:#a0473f}.review{--tone:#9b630b}.same{--tone:#526778}
+#applyPanel{background:#e3eee9;padding:15px;border-radius:9px;margin:14px 0}
+.tools{margin:24px 0 12px}.tools input{width:250px;min-width:0;background:white;border:1px solid var(--edge);border-radius:7px;padding:8px 12px;font-size:13px;color:inherit}
+#list{background:white;border:1px solid var(--edge);border-radius:10px;overflow:hidden}
+article{padding:14px 16px;border-bottom:1px solid #e8edf0;overflow-wrap:anywhere}article:last-child{border:none}
+article .top{display:flex;gap:12px;flex-wrap:wrap;align-items:center}article strong{font-size:15px;color:var(--tone)}
+article .pos{font-size:12px;color:var(--muted);margin-left:auto}
+article .code{font-size:13px;margin:6px 0;color:#4a6172;line-height:1.5;display:flex;flex-wrap:wrap;gap:4px 18px}
+article .reason{font-size:13px;color:var(--tone);line-height:1.6}.diff{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:13px;line-height:1.6;padding:3px 0}
+.diff b{color:#245b4e}.diff span{color:#596e7a}.dim{color:var(--muted);padding:18px;font-size:13px}#pager{margin:15px 0;color:var(--muted);font-size:13px}
+@media(max-width:640px){main{padding:16px 14px 30px}h1{font-size:19px}h1 span{font-size:13px;margin-left:7px;padding-left:7px}.wordmark{gap:8px}.wordmark svg{width:29px}#mode{font-size:11px;padding:5px 7px}.guide{font-size:13px;margin:12px 0}#inputs{grid-template-columns:1fr;gap:8px}.file{padding:12px}.file b{font-size:14px}.file small{font-size:12px}.op{gap:6px}.solid{padding:9px 11px}.check{font-size:12px}#head{flex-wrap:wrap}#counters{gap:4px}#counters button{padding:8px 2px;text-align:center;border-radius:6px}#counters strong{font-size:21px}#counters span{font-size:12px}#head h2,.tools h2{font-size:16px}#applyPanel{flex-wrap:wrap}.tools{flex-wrap:wrap;gap:8px}.tools input{width:208px;font-size:12px;padding:8px}article{padding:12px}article .top{gap:6px}article .pos{margin-left:0}.switch button{padding:6px 8px}#msg,details{font-size:12px}}
+@media(max-width:360px){h1 span{display:none}.tools input{width:100%}.switch{font-size:12px}.switch button{padding:5px 6px}#counters span{font-size:11px}}
+
+#setup {background:white;border:1px solid var(--edge);border-radius:12px;margin-top:20px;padding:22px;line-height:1.75}
+#setupNotice {margin-bottom:20px;overflow-wrap:anywhere}
+#setup .guide {margin:12px 0}
+#oldremote,#nextfile,#mode {overflow-wrap:anywhere}
+@media(max-width:440px){header,.op,#scope,#tryline{flex-wrap:wrap}#setup{padding:14px}.file{min-width:0}#mode{flex-shrink:0}}
